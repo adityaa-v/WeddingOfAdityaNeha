@@ -2,417 +2,421 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#4a0a14">
     <title>Aditya & Neha | Wedding Invitation</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%236e0f1f'/%3E%3Ctext x='50' y='63' font-size='38' text-anchor='middle' fill='%23d9b46a' font-family='serif'%3EA%26N%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+Devanagari:wght@500&family=Pinyon+Script&family=Raleway:wght@500;600&display=swap" rel="stylesheet">
     <style>
         :root {
-            --ivory: #f8f4ec;
-            --card: #fffdf8;
-            --ink: #362419;
-            --ink-soft: #6b584a;
-            --maroon: #7a0016;
+            --sand: #e8dfd3;
+            --paper: #fbf7ef;
+            --ink: #3b2a1a;
+            --ink-soft: #6a5642;
+            --maroon: #6e0f1f;
+            --maroon-deep: #4a0a14;
             --gold: #b8863b;
-            --gold-deep: #8f6423;
-            --gold-tint: #e9d9ad;
+            --gold-light: #d9b46a;
+            --line: #cdbfae;
+            --serif: 'EB Garamond', Georgia, 'Times New Roman', serif;
+            --display: 'Cinzel', Georgia, serif;
+            --script: 'Pinyon Script', 'Snell Roundhand', cursive;
+            --ui: 'Raleway', system-ui, -apple-system, 'Segoe UI', sans-serif;
         }
 
         * { box-sizing: border-box; }
+        [hidden] { display: none !important; }
 
-        body, html {
-            margin: 0; padding: 0;
-            background-color: transparent;
-            font-family: 'Montserrat', sans-serif;
+        html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+        body {
+            margin: 0;
+            background: var(--sand);
             color: var(--ink);
+            font-family: var(--serif);
+            font-size: 1.2rem;
+            line-height: 1.6;
             overflow-x: hidden;
-            scroll-behavior: smooth;
-        }
-
-        .page-bg {
-            position: fixed;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?q=80&w=2000&auto=format&fit=crop') center/cover no-repeat;
-            z-index: -1;
-        }
-
-        #hero-scene {
-            position: fixed;
-            top: 0; left: 0; right: 0; bottom: 0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            z-index: 50;
-            perspective: 1200px;
-            transition: visibility 1.2s;
-        }
-        #hero-scene.dismissed { visibility: hidden; pointer-events: none; }
-
-        .envelope-card {
-            width: 320px;
-            height: 480px;
-            padding: 50px 24px;
-            background: var(--card);
-            border: 2px solid var(--gold);
-            text-align: center;
-            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
-            transform-origin: left center;
-            transition: transform 1.2s cubic-bezier(0.4, 0.0, 0.2, 1), opacity 0.8s ease 0.3s;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-        }
-        .envelope-card.breaking { transform: rotateY(-110deg) scale(0.95); opacity: 0; }
-
-        .preview-ganesha { color: var(--maroon); font-size: 0.9rem; margin-bottom: 24px; }
-        .preview-names {
-            font-family: 'Cormorant Garamond', serif;
-            font-variant: small-caps;
-            letter-spacing: 2px;
-            font-size: 2.2rem;
-            color: var(--ink);
-            line-height: 1.35;
-            margin-bottom: 30px;
-        }
-
-        .wax-seal {
-            width: 70px; height: 70px;
-            background: radial-gradient(circle, #7a0016 0%, #4a000d 100%);
-            border-radius: 50%;
-            cursor: pointer;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.4), inset 0 0 5px rgba(255,255,255,0.2);
-            display: flex; justify-content: center; align-items: center;
-            color: var(--gold-tint); font-family: 'Cinzel', serif; font-size: 1.2rem; font-weight: 600; letter-spacing: 1px;
-            transition: transform 0.25s ease;
-        }
-        .wax-seal:hover { transform: scale(1.05); }
-        .wax-seal:active { transform: scale(0.9); }
-
-        .tap-hint {
-            font-family: 'Cinzel', serif;
-            font-size: 0.65rem;
-            letter-spacing: 2.5px;
-            text-transform: uppercase;
-            color: var(--gold-deep);
-            margin-top: 16px;
-        }
-
-        #music-toggle {
-            position: fixed;
-            top: 16px; right: 16px;
-            width: 40px; height: 40px;
-            border-radius: 50%;
-            background: var(--card);
-            border: 1px solid var(--gold);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            font-size: 1rem;
-            cursor: pointer;
-            z-index: 70;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.25);
-        }
-        #music-toggle.visible { display: flex; }
-
-        #app-container {
-            display: none;
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.8s ease 0.4s, transform 0.8s ease 0.4s;
-            width: 100%;
-            max-width: 620px;
-            margin: 40px auto;
-            position: relative;
-            z-index: 10;
-            background: transparent;
-        }
-        #app-container.visible { opacity: 1; transform: translateY(0); }
-
-        .frame-outer { position: relative; padding: 18px; }
-
-        .pattern-frame {
-            position: relative;
-            padding: 16px;
-            background-color: var(--card);
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23b8863b' stroke-width='0.7' opacity='0.55'%3E%3Cpath d='M12 1 L23 12 L12 23 L1 12 Z'/%3E%3Ccircle cx='12' cy='12' r='1.4'/%3E%3C/g%3E%3C/svg%3E");
-            background-repeat: repeat;
-            border: 1px solid var(--gold);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
-        }
-
-        .app-inner {
-            position: relative;
-            background: var(--card);
-            border: 1px solid var(--gold);
-            padding: 50px 28px 40px;
-            text-align: center;
-        }
-        .app-inner::after {
-            content: "";
-            position: absolute;
-            top: 7px; left: 7px; right: 7px; bottom: 7px;
-            border: 1px solid var(--gold);
-            pointer-events: none;
-        }
-
-        .corner-ornament { position: absolute; width: 42px; height: 42px; color: var(--gold); z-index: 3; }
-        .corner-tl { top: -6px; left: -6px; }
-        .corner-tr { top: -6px; right: -6px; transform: scaleX(-1); }
-        .corner-bl { bottom: -6px; left: -6px; transform: scaleY(-1); }
-        .corner-br { bottom: -6px; right: -6px; transform: scale(-1,-1); }
-
-        .medallion { width: 44px; height: 44px; color: var(--gold); margin: 0 auto; }
-        .medallion.top { margin-bottom: 18px; }
-        .medallion.bottom { margin-top: 26px; transform: rotate(180deg); }
-
-        .ganesha-mark { color: var(--maroon); font-size: 0.78rem; letter-spacing: 1px; margin-bottom: 18px; }
-
-        .pre-title {
-            font-family: 'Cinzel', serif;
-            font-size: 0.72rem;
-            letter-spacing: 4px;
-            text-transform: uppercase;
-            margin-bottom: 22px;
-            color: var(--maroon);
-        }
-
-        h1.couple-name {
-            font-family: 'Cormorant Garamond', serif;
-            font-variant: small-caps;
-            font-weight: 600;
-            font-size: 3rem;
-            letter-spacing: 3px;
-            margin: 2px 0;
-            color: var(--ink);
-        }
-
-        .ampersand {
-            font-family: 'Cormorant Garamond', serif;
-            font-style: italic;
-            font-size: 1.6rem;
-            color: var(--gold-deep);
-            margin: 2px 0;
-            display: block;
-        }
-
-        .divider { width: 54px; height: 1px; background: var(--gold); margin: 30px auto; }
-
-        .cover-image {
-            width: 100%;
-            max-width: 320px;
-            border-radius: 4px;
-            border: 1px solid var(--gold-tint);
-            margin: 0 auto 22px;
-            display: block;
         }
 
         /* =========================================
-           EVENT TABS
+           FLOATING NAV PILL
            ========================================= */
-        .event-tabs {
+        .nav {
+            position: fixed;
+            top: 14px; left: 50%;
+            transform: translateX(-50%);
+            z-index: 100;
             display: flex;
-            gap: 8px;
+            gap: 26px;
+            padding: 11px 26px;
+            background: rgba(251, 247, 239, 0.94);
+            -webkit-backdrop-filter: blur(8px);
+            backdrop-filter: blur(8px);
+            border-radius: 999px;
+            box-shadow: 0 6px 24px rgba(40, 20, 10, 0.18);
+            white-space: nowrap;
+        }
+        .nav a {
+            font-family: var(--ui);
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: var(--ink);
+            text-decoration: none;
+            padding: 2px 0;
+            border-bottom: 2px solid transparent;
+        }
+        .nav a.active { border-bottom-color: var(--ink); }
+
+        /* =========================================
+           HERO — arch landing
+           ========================================= */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            min-height: 100svh;
+            display: flex;
             justify-content: center;
-            flex-wrap: wrap;
-            margin-bottom: 24px;
+            align-items: flex-end;
+            padding: 84px 14px 0;
+            background-color: var(--maroon-deep);
+            overflow: hidden;
         }
-        .event-tab {
-            padding: 9px 14px;
-            border: 1px solid var(--gold);
-            background: transparent;
+        .hero-bg {
+            position: absolute; inset: 0;
+            background-color: var(--maroon-deep);
+            background-image:
+                radial-gradient(ellipse at 50% 0%, rgba(217, 180, 106, 0.28), transparent 62%),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cg fill='none' stroke='%23d9b46a' stroke-width='1' opacity='0.22'%3E%3Cpath d='M22 3 L41 22 L22 41 L3 22 Z'/%3E%3Ccircle cx='22' cy='22' r='2.4'/%3E%3C/g%3E%3C/svg%3E");
+            background-size: cover, 44px 44px;
+            background-position: center;
+        }
+
+        .arch {
+            position: relative;
+            width: min(100%, 620px);
+            min-height: min(780px, calc(100vh - 100px));
+            min-height: min(780px, calc(100svh - 100px));
+            background: var(--paper);
+            border: 2px solid var(--gold);
+            border-bottom: 0;
+            border-radius: 999px 999px 0 0;
+            box-shadow: 0 -12px 60px rgba(0, 0, 0, 0.4);
+            padding: clamp(70px, 20vw, 140px) 26px 90px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        .arch::before {
+            content: "";
+            position: absolute;
+            top: 12px; left: 12px; right: 12px; bottom: 0;
+            border: 3px dotted var(--gold);
+            border-bottom: 0;
+            border-radius: 999px 999px 0 0;
+            pointer-events: none;
+        }
+
+        .medallion { width: 54px; height: 54px; color: var(--gold); margin-bottom: 14px; }
+        .blessing {
+            font-family: 'Noto Serif Devanagari', var(--serif);
+            font-weight: 500;
+            font-size: 1.05rem;
             color: var(--maroon);
-            font-family: 'Cinzel', serif;
-            font-size: 0.65rem;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            cursor: pointer;
-            border-radius: 3px;
+            margin-bottom: 22px;
         }
-        .event-tab.active { background: var(--maroon); border-color: var(--maroon); color: #fff; }
+        .hero-kicker {
+            font-family: var(--display);
+            font-size: 0.92rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--ink-soft);
+            margin-bottom: 14px;
+        }
+        .hero-names {
+            font-family: var(--script);
+            font-weight: 400;
+            font-size: clamp(2.5rem, 12.5vw, 5.2rem);
+            line-height: 1.05;
+            color: var(--maroon);
+            margin: 0 0 14px;
+            white-space: nowrap;
+        }
+        .hero-sub {
+            font-style: italic;
+            font-size: 1.25rem;
+            color: var(--ink-soft);
+            margin-bottom: 26px;
+        }
+        .hero-date {
+            font-family: var(--display);
+            font-size: 1.15rem;
+            letter-spacing: 0.32em;
+            color: var(--ink);
+        }
+        .scroll-cue {
+            position: absolute;
+            bottom: 26px; left: 50%;
+            transform: translateX(-50%);
+            font-family: var(--ui);
+            font-weight: 600;
+            font-size: 0.78rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--ink-soft);
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+        .scroll-cue svg { width: 20px; height: 20px; animation: nudge 2.4s ease-in-out infinite; }
+        @keyframes nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+
+        /* if you add assets/hero-bg.jpg (with its own arch artwork) the CSS arch steps aside */
+        .hero.has-image .arch { background: transparent; border: 0; box-shadow: none; }
+        .hero.has-image .arch::before { display: none; }
+
+        /* =========================================
+           SECTIONS
+           ========================================= */
+        .section { padding: 84px 22px 90px; scroll-margin-top: 0; }
+        .section.alt { background: var(--paper); }
+        .container { max-width: 640px; margin: 0 auto; }
+        .center { text-align: center; }
+
+        .section-title {
+            font-family: var(--display);
+            font-weight: 500;
+            font-size: clamp(1.7rem, 6.2vw, 2.4rem);
+            letter-spacing: 0.05em;
+            color: var(--maroon);
+            margin: 0 0 18px;
+            line-height: 1.25;
+        }
+        .lead { font-size: 1.3rem; color: var(--ink); margin: 0 0 28px; }
+
+        .rule { width: 56px; height: 2px; background: var(--gold); margin: 0 auto 26px; border: 0; }
+
+        .cover-image {
+            display: block;
+            width: 100%;
+            max-width: 420px;
+            margin: 0 auto 34px;
+            border-radius: 6px;
+            box-shadow: 0 14px 34px rgba(60, 40, 20, 0.18);
+        }
+
+        /* =========================================
+           FORM ELEMENTS
+           ========================================= */
+        .field {
+            width: 100%;
+            padding: 16px 18px;
+            font-family: var(--serif);
+            font-size: 1.2rem;
+            color: var(--ink);
+            background: var(--paper);
+            border: 1.5px solid var(--line);
+            border-radius: 12px;
+            margin-bottom: 16px;
+        }
+        .field:focus { outline: none; border-color: var(--maroon); }
+        textarea.field { resize: vertical; }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 15px 36px;
+            font-family: var(--ui);
+            font-weight: 600;
+            font-size: 1rem;
+            letter-spacing: 0.02em;
+            color: var(--paper);
+            background: var(--maroon);
+            border: 2px solid var(--maroon);
+            border-radius: 999px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.2s, color 0.2s, border-color 0.2s;
+        }
+        .pill:hover { background: var(--maroon-deep); border-color: var(--maroon-deep); }
+        .pill:disabled { background: #b9aa9b; border-color: #b9aa9b; cursor: not-allowed; }
+        .pill.outline { background: transparent; color: var(--maroon); }
+        .pill.outline:hover { background: var(--maroon); color: var(--paper); }
+        .pill.block { width: 100%; }
+
+        .msg { font-family: var(--ui); font-size: 0.98rem; margin-top: 14px; min-height: 1.4em; }
+        .msg.error { color: #a40d1f; }
+        .msg.ok { color: #2f6b3b; }
+        .msg.muted { color: var(--ink-soft); }
+
+        /* =========================================
+           GUEST VIEW
+           ========================================= */
+        .greeting { font-family: var(--ui); font-size: 1.05rem; margin: 0 0 6px; }
+        .greeting a { color: var(--ink); }
+        .family-line { color: var(--ink-soft); margin: 0 0 8px; font-size: 1.15rem; }
+        .editing-note { font-family: var(--ui); font-size: 0.95rem; color: var(--gold); font-weight: 600; margin: 0 0 20px; }
+
+        .progress {
+            background: #fff4e3;
+            border-radius: 12px;
+            padding: 14px 18px;
+            font-family: var(--ui);
+            font-weight: 600;
+            font-size: 0.98rem;
+            margin: 22px 0 26px;
+        }
+
+        .event-tabs { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 30px; }
+        .event-tab {
+            padding: 11px 20px;
+            font-family: var(--ui);
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--maroon);
+            background: transparent;
+            border: 2px solid var(--maroon);
+            border-radius: 999px;
+            cursor: pointer;
+        }
+        .event-tab.active { background: var(--maroon); color: var(--paper); }
+        .event-tab.done::after { content: " ✓"; }
 
         .event-panel { display: none; text-align: center; }
         .event-panel.active { display: block; }
 
         .event-image {
+            display: block;
             width: 100%;
-            border-radius: 4px;
-            border: 1px solid var(--gold-tint);
-            margin-bottom: 14px;
-            display: block;
+            max-width: 420px;
+            margin: 0 auto 26px;
+            border-radius: 6px;
+            box-shadow: 0 14px 34px rgba(60, 40, 20, 0.18);
         }
+        .event-title { font-family: var(--display); font-weight: 500; font-size: 1.7rem; color: var(--maroon); margin: 0 0 14px; }
+        .event-date { font-size: 1.5rem; font-weight: 500; margin: 0; }
+        .event-time { font-size: 1.35rem; margin: 2px 0 12px; }
+        .event-venue { font-size: 1.3rem; font-weight: 600; margin: 0; }
+        .event-address { font-size: 1.15rem; color: var(--ink-soft); margin: 2px 0 0; }
 
-        .event-title {
-            font-family: 'Cormorant Garamond', serif;
-            font-variant: small-caps;
+        .event-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 24px 0 8px; }
+        .event-actions .pill { padding: 12px 24px; font-size: 0.92rem; }
+
+        .getting-there { margin: 30px 0 6px; padding-top: 24px; border-top: 1px solid var(--line); }
+        .getting-there h4 { font-family: var(--display); font-weight: 500; font-size: 1.15rem; letter-spacing: 0.08em; color: var(--maroon); margin: 0 0 10px; }
+        .getting-there p { margin: 0; font-size: 1.15rem; white-space: pre-line; }
+
+        .people { margin-top: 30px; text-align: left; }
+        .people-title { font-family: var(--ui); font-weight: 600; font-size: 0.85rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-soft); text-align: center; margin-bottom: 4px; }
+        .person { padding: 18px 0; border-top: 1px solid var(--line); }
+        .person-name { font-weight: 600; font-size: 1.3rem; margin-bottom: 12px; }
+        .choices { display: flex; gap: 10px; }
+        .choice {
+            flex: 1;
+            padding: 14px 8px;
+            font-family: var(--ui);
             font-weight: 600;
-            font-size: 1.6rem;
-            color: var(--maroon);
-            margin-bottom: 8px;
-            letter-spacing: 1px;
-        }
-
-        .event-details {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 1rem;
-            letter-spacing: 0.5px;
-            color: var(--ink-soft);
-            margin-bottom: 6px;
-            line-height: 1.7;
-        }
-        .event-details .label {
-            font-family: 'Cinzel', serif;
-            font-size: 0.62rem;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            color: var(--gold-deep);
-            display: block;
-            margin-top: 12px;
-        }
-
-        .event-actions {
-            display: flex;
-            gap: 10px;
-            justify-content: center;
-            margin: 16px 0 22px;
-            flex-wrap: wrap;
-        }
-        .event-action-link {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 0.72rem;
-            letter-spacing: 0.5px;
-            color: var(--gold-deep);
-            border: 1px solid var(--gold-tint);
-            padding: 8px 12px;
-            border-radius: 3px;
-            text-decoration: none;
-            cursor: pointer;
-            background: #fff;
-        }
-        .event-action-link:hover { border-color: var(--gold-deep); }
-
-        .member-rows { text-align: left; margin-top: 10px; }
-
-        .member-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            padding: 12px 0;
-            border-bottom: 1px dashed var(--gold-tint);
-            flex-wrap: wrap;
-        }
-        .member-row:last-child { border-bottom: none; }
-
-        .member-row-name {
-            font-family: 'Cormorant Garamond', serif;
-            font-variant: small-caps;
-            font-weight: 600;
-            font-size: 1.1rem;
+            font-size: 0.95rem;
             color: var(--ink);
-            flex: 1 1 auto;
-            min-width: 90px;
-        }
-
-        .mini-btn-group { display: flex; gap: 6px; flex-shrink: 0; }
-
-        .mini-btn {
-            padding: 8px 12px;
-            font-size: 0.62rem;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            border: 1px solid var(--ink);
             background: transparent;
-            color: var(--ink);
+            border: 2px solid var(--line);
+            border-radius: 999px;
             cursor: pointer;
-            border-radius: 3px;
-            white-space: nowrap;
-            font-family: 'Montserrat', sans-serif;
-            transition: all 0.2s;
+            transition: all 0.15s;
         }
-        .mini-btn.selected { background: var(--maroon); border-color: var(--maroon); color: #fff; }
+        .choice:hover { border-color: var(--ink-soft); }
+        .choice.selected { background: var(--maroon); border-color: var(--maroon); color: #fff; }
+        .choice.selected::before { content: "✓ "; }
 
-        .no-events-note {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 1rem;
-            color: var(--ink-soft);
-            padding: 14px 10px;
-            border-top: 1px solid var(--gold-tint);
-            border-bottom: 1px solid var(--gold-tint);
-            margin: 14px 0;
-        }
+        .dietary { margin-top: 40px; text-align: left; border-top: 1px solid var(--line); padding-top: 30px; }
+        .dietary h3 { font-family: var(--display); font-weight: 500; font-size: 1.35rem; color: var(--maroon); text-align: center; margin: 0 0 6px; }
+        .dietary .hint { text-align: center; color: var(--ink-soft); font-size: 1.1rem; margin: 0 0 20px; }
+        .dietary label { display: block; font-weight: 600; font-size: 1.1rem; margin-bottom: 6px; }
+        .dietary .field { margin-bottom: 18px; }
 
-        .editing-note {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 0.78rem;
-            color: var(--gold-deep);
-            margin-bottom: 20px;
-            letter-spacing: 0.5px;
-        }
+        .submit-wrap { margin-top: 30px; text-align: center; }
 
-        input[type="text"], textarea {
-            width: 100%;
-            padding: 13px;
-            border: 1px solid var(--gold-tint);
-            font-family: 'Montserrat', sans-serif;
-            font-size: 0.88rem;
-            text-align: center;
-            box-sizing: border-box;
-            margin-bottom: 14px;
-            background: #fff;
-            color: var(--ink);
-            letter-spacing: 1px;
-        }
-        textarea { text-align: left; }
-        input[type="text"]:focus, textarea:focus { border-color: var(--gold-deep); outline: none; }
+        .no-events { padding: 22px 8px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); color: var(--ink-soft); }
 
-        .btn-primary {
-            width: 100%;
-            background: var(--maroon);
-            color: #fff;
-            padding: 15px;
-            border: none;
-            font-family: 'Cinzel', serif;
-            font-size: 0.8rem;
-            letter-spacing: 2.5px;
-            font-weight: 600;
+        /* =========================================
+           FAQ
+           ========================================= */
+        .faq { text-align: left; margin-top: 34px; }
+        .faq h3 { font-family: var(--serif); font-weight: 600; font-size: 1.35rem; margin: 0 0 6px; color: var(--ink); }
+        .faq p { margin: 0 0 30px; font-size: 1.2rem; }
+
+        .footer { text-align: center; padding: 40px 20px 70px; color: var(--ink-soft); font-size: 1.15rem; }
+        .footer .script { font-family: var(--script); font-size: 2.2rem; color: var(--maroon); display: block; }
+
+        /* =========================================
+           MUSIC BUTTON
+           ========================================= */
+        .music-btn {
+            position: fixed;
+            right: 16px; bottom: 16px;
+            z-index: 100;
+            width: 50px; height: 50px;
+            border-radius: 50%;
+            border: 0;
+            background: rgba(251, 247, 239, 0.96);
+            box-shadow: 0 6px 22px rgba(40, 20, 10, 0.25);
+            display: flex; align-items: center; justify-content: center;
             cursor: pointer;
-            transition: background 0.3s;
+            color: var(--maroon);
         }
-        .btn-primary:hover { background: #5a0010; }
-        .btn-primary:disabled { background: #c9b6a8; cursor: not-allowed; }
+        .music-btn svg { width: 24px; height: 24px; }
+        .music-btn .icon-on { display: none; }
+        .music-btn.on .icon-on { display: block; }
+        .music-btn.on .icon-off { display: none; }
 
-        #status-msg, #auth-error { font-family: 'Montserrat', sans-serif; }
+        /* =========================================
+           SCROLL REVEAL (only when JS is running)
+           ========================================= */
+        .js .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.9s ease, transform 0.9s ease; }
+        .js .reveal.in { opacity: 1; transform: none; }
 
         @media (max-width: 480px) {
-            #app-container { padding: 14px 10px 50px; margin: 20px auto; }
-            .frame-outer { padding: 6px; }
-            .pattern-frame { padding: 10px; }
-            .app-inner { padding: 42px 14px 32px; }
-            h1.couple-name { font-size: 2.5rem; }
-            .envelope-card { width: 280px; height: 440px; }
-            .mini-btn { padding: 7px 9px; font-size: 0.58rem; }
-            .event-tab { padding: 8px 11px; font-size: 0.6rem; }
+            .nav { gap: 18px; padding: 10px 20px; }
+            .nav a { font-size: 0.9rem; }
+            .section { padding: 70px 20px 80px; }
+            .choice { font-size: 0.9rem; padding: 14px 6px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .scroll-cue svg { animation: none; }
+            .js .reveal { transition: none; opacity: 1; transform: none; }
         }
     </style>
 </head>
 <body>
+<script>document.documentElement.classList.add('js');</script>
 
-<div class="page-bg"></div>
-
+<!-- Upload your song as assets/song.mp3 -->
 <audio id="bg-music" loop preload="none">
     <source src="assets/song.mp3" type="audio/mpeg">
 </audio>
-<div id="music-toggle" onclick="toggleMusic()">🔊</div>
 
-<svg width="0" height="0" style="position:absolute">
+<button class="music-btn" id="music-btn" type="button" aria-label="Toggle music" onclick="toggleMusic()">
+    <svg class="icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5z"/><line x1="16" y1="9" x2="22" y2="15"/><line x1="22" y1="9" x2="16" y2="15"/></svg>
+    <svg class="icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+</button>
+
+<nav class="nav" aria-label="Sections">
+    <a href="#welcome" class="active">Welcome</a>
+    <a href="#rsvp">RSVP</a>
+    <a href="#questions">Questions</a>
+</nav>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <symbol id="ornament-corner" viewBox="0 0 60 60">
-      <path d="M6,6 C 18,10 14,24 28,22" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
-      <ellipse cx="14" cy="12" rx="5" ry="2.4" transform="rotate(-25 14 12)" fill="none" stroke="currentColor" stroke-width="1"/>
-      <ellipse cx="21" cy="19" rx="5" ry="2.4" transform="rotate(15 21 19)" fill="none" stroke="currentColor" stroke-width="1"/>
-      <circle cx="29" cy="22" r="2.6" fill="none" stroke="currentColor" stroke-width="1"/>
-      <circle cx="29" cy="22" r="1" fill="currentColor"/>
-    </symbol>
     <symbol id="ornament-medallion" viewBox="0 0 60 60">
       <g fill="none" stroke="currentColor" stroke-width="1.1">
         <ellipse cx="30" cy="18" rx="6" ry="12"/>
@@ -426,364 +430,445 @@
   </defs>
 </svg>
 
-<div id="hero-scene">
-    <div class="envelope-card" id="envelope-card">
-        <div class="preview-ganesha">॥ श्री गणेशाय नमः ॥</div>
-        <div class="preview-names">Aditya<br>&amp;<br>Neha</div>
-        <div class="wax-seal" onclick="openEnvelope()">A&amp;N</div>
-        <div class="tap-hint">Tap the seal to open</div>
+<!-- =========================== WELCOME =========================== -->
+<header class="hero" id="welcome">
+    <div class="hero-bg" id="hero-bg"></div>
+    <div class="arch">
+        <svg class="medallion"><use href="#ornament-medallion"/></svg>
+        <div class="blessing">॥ श्री गणेशाय नमः ॥</div>
+        <div class="hero-kicker">Together with their families</div>
+        <h1 class="hero-names">Aditya &amp; Neha</h1>
+        <div class="hero-sub">joyfully invite you to celebrate their wedding</div>
+        <div class="hero-date">16 – 20 . 11 . 2027</div>
+
+        <a class="scroll-cue" href="#rsvp">
+            Scroll
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </a>
     </div>
-</div>
+</header>
 
-<div id="app-container">
-    <div class="frame-outer">
-        <svg class="corner-ornament corner-tl"><use href="#ornament-corner"/></svg>
-        <svg class="corner-ornament corner-tr"><use href="#ornament-corner"/></svg>
-        <svg class="corner-ornament corner-bl"><use href="#ornament-corner"/></svg>
-        <svg class="corner-ornament corner-br"><use href="#ornament-corner"/></svg>
+<!-- ============================ RSVP ============================= -->
+<section class="section" id="rsvp">
+    <div class="container center">
 
-        <div class="pattern-frame">
-            <div class="app-inner">
-                <svg class="medallion top"><use href="#ornament-medallion"/></svg>
+        <!-- step 1: find invitation -->
+        <div id="lookup" class="reveal">
+            <img class="cover-image" id="cover-image" alt="" hidden>
+            <h2 class="section-title">Your Invitation</h2>
+            <hr class="rule">
+            <p class="lead">We can’t wait to celebrate with you. Enter your name to see your invitation and RSVP.</p>
+            <input class="field" type="text" id="inviteName" placeholder="Your full name" autocomplete="name" enterkeyhint="go">
+            <button class="pill block" type="button" id="lookup-btn" onclick="verifyGuest()">Find My Invitation</button>
+            <div class="msg" id="auth-error" role="status"></div>
+        </div>
 
-                <div class="ganesha-mark">॥ श्री गणेशाय नमः ॥</div>
-                <div class="pre-title" id="ui-tagline"></div>
-                <h1 class="couple-name" id="ui-name1"></h1>
-                <span class="ampersand">&amp;</span>
-                <h1 class="couple-name" id="ui-name2"></h1>
+        <!-- step 2: guest view -->
+        <div id="guest-view" hidden>
+            <p class="greeting">Hello, <strong id="greet-name"></strong>. <a href="#" onclick="notYou(event)">Not you?</a></p>
+            <p class="family-line" id="family-line"></p>
+            <p class="editing-note" id="editing-note" hidden>You’ve already responded — feel free to update your answers below.</p>
 
-                <div class="divider"></div>
+            <h2 class="section-title" style="margin-top:26px;">You’re Invited</h2>
+            <hr class="rule">
 
-                <div id="auth-section">
-                    <img src="assets/cover.jpeg" alt="" class="cover-image" onerror="this.style.display='none'">
-                    <div class="pre-title" style="margin-bottom: 14px; color: var(--ink-soft);">Your Invitation</div>
-                    <input type="text" id="inviteName" placeholder="ENTER YOUR FULL NAME">
-                    <button class="btn-primary" onclick="verifyGuest()">Unlock Details</button>
-                    <div id="auth-error" style="color: #990000; font-size: 0.82rem; margin-top: 14px; font-weight: 500;"></div>
-                </div>
+            <div class="progress" id="progress" hidden></div>
 
-                <div id="events-container" style="display: none;">
-                    <p style="font-family: 'Cormorant Garamond', serif; font-variant: small-caps; font-size: 1.3rem; color: var(--ink); font-weight: 600; letter-spacing: 1px;" id="welcome-message"></p>
-                    <p class="editing-note" id="editing-note" style="display:none;">You've already responded — feel free to update your answers below.</p>
+            <div class="event-tabs" id="event-tabs"></div>
+            <div id="event-panels"></div>
 
-                    <div class="event-tabs" id="event-tabs"></div>
-                    <div id="event-panels"></div>
+            <div class="dietary" id="dietary-section" hidden>
+                <h3>Dietary Requirements</h3>
+                <p class="hint">Allergies, intolerances or preferences — leave blank if none.</p>
+                <div id="dietary-fields"></div>
+            </div>
 
-                    <div id="rsvp-footer">
-                        <div class="divider"></div>
-                        <textarea id="dietary" rows="3" placeholder="Dietary requirements or special notes for your family..."></textarea>
-                        <button class="btn-primary" onclick="submitRSVP()" id="submitBtn">Send RSVP</button>
-                        <div id="status-msg" style="margin-top: 15px; font-size: 0.9rem; font-weight: 500;"></div>
-                    </div>
-                </div>
-
-                <svg class="medallion bottom"><use href="#ornament-medallion"/></svg>
+            <div class="submit-wrap" id="submit-wrap" hidden>
+                <button class="pill block" type="button" id="submitBtn" onclick="submitRSVP()">Submit RSVP</button>
+                <div class="msg" id="status-msg" role="status"></div>
             </div>
         </div>
     </div>
-</div>
+</section>
+
+<!-- ========================== QUESTIONS ========================== -->
+<section class="section alt" id="questions">
+    <div class="container">
+        <div class="center reveal">
+            <h2 class="section-title">Have Questions for Us?</h2>
+            <hr class="rule">
+            <p class="lead" style="margin-bottom:0;">If you have a question, look through this section — and if we haven’t covered what you’re thinking, please reach out to us.</p>
+        </div>
+        <div class="faq" id="faq"></div>
+    </div>
+</section>
+
+<footer class="footer">
+    <span class="script">Aditya &amp; Neha</span>
+    We can’t wait to celebrate with you.
+</footer>
 
 <script>
+    /* ====================================================================
+       EDIT EVERYTHING HERE — content lives in this one block
+       ==================================================================== */
     const AppData = {
         scriptUrl: "https://script.google.com/macros/s/AKfycbwbIQhxyy0ytZuuXT71UxjtvRPJahiChuFoD6KSGnpbWN8UzCYKpJXxEwAfM4J0jymv/exec",
-        couple: { name1: "Aditya", name2: "Neha" },
-        tagline: "joyfully invite you to celebrate the wedding of",
+
+        coverImage: "assets/cover.jpeg",     // shown above the name box (optional)
+        heroImage:  "assets/hero-bg.jpg",    // optional full-bleed landing artwork; CSS arch is used if missing
+
+        rsvpBy: "",                          // e.g. "15 October 2027" — leave "" to hide the date
+
         events: {
             haldi: {
-                id: "haldi", title: "Haldi & Mehndi",
-                date: "Monday, November 16", time: "10:30 AM", venue: "Family Residence",
-                image: "assets/haldi-invite.jpeg",
-                mapsUrl: "https://maps.google.com/?q=REPLACE_WITH_HALDI_VENUE_LINK",
+                title: "Haldi & Mehndi", tabLabel: "Haldi & Mehndi",
+                date: "Tuesday, 16 November 2027", time: "10:30 AM",
+                venue: "Family Residence", address: "16 Lyndel Close, Quakers Hill NSW 2763",
+                image: "assets/haldi-invite.png",
+                mapsUrl: "https://maps.app.goo.gl/LvBasZ1UucaZ4RQZ7",
+                gettingThere: "",            // e.g. parking and arrival notes — hidden while empty
                 icsStart: "20271116T103000", icsEnd: "20271116T133000"
             },
             wedding: {
-                id: "wedding", title: "Wedding Ceremony",
-                date: "Thursday, November 18", time: "10:30 AM", venue: "The Epping Club",
-                image: "assets/wedding-invite.jpeg",
-                mapsUrl: "https://maps.google.com/?q=REPLACE_WITH_EPPING_CLUB_LINK",
+                title: "Wedding Ceremony", tabLabel: "Wedding",
+                date: "Thursday, 18 November 2027", time: "10:30 AM",
+                venue: "The Epping Club", address: "45–47 Rawson St, Epping NSW 2121",
+                image: "assets/wedding-invite.png",
+                mapsUrl: "https://share.google/2pO25Oa9Yrx5gffzf",
+                gettingThere: "",
                 icsStart: "20271118T103000", icsEnd: "20271118T153000"
             },
             reception: {
-                id: "reception", title: "Wedding Reception",
-                date: "Saturday, November 20", time: "6:00 PM", venue: "Fontana Amorosa",
-                image: null,
-                mapsUrl: "https://maps.google.com/?q=REPLACE_WITH_FONTANA_AMOROSA_LINK",
+                title: "Wedding Reception", tabLabel: "Reception",
+                date: "Saturday, 20 November 2027", time: "6:00 PM",
+                venue: "Fontana Amorosa", address: "",
+                image: "assets/reception-invite.png",
+                mapsUrl: "https://share.google/TOSRob5Uxc3yGcfra",
+                gettingThere: "",
                 icsStart: "20271120T180000", icsEnd: "20271120T230000"
             }
         },
-        group: null,
+
+        // Draft answers — please edit these to match your plans
+        faqs: [
+            { q: "When do I need to RSVP by?", a: () => AppData.rsvpBy ? `Please RSVP by ${AppData.rsvpBy}. This helps us plan an accurate headcount and menu.` : "Please RSVP as soon as you can — it helps us plan an accurate headcount and menu." },
+            { q: "Can I bring a plus one?", a: () => "Everyone invited to each event is listed once you enter your name above. If you think someone has been missed, please let us know." },
+            { q: "Where do I park?", a: () => "Parking and arrival notes for each venue are shown under “Getting There” on that event’s page once you’ve found your invitation." },
+            { q: "What should I wear?", a: () => "We’ll share dress code details closer to the day." }
+        ],
+
         members: [],
         rsvpState: {},
-        isEditing: false
+        isEditing: false,
+        submitted: false
     };
 
-    document.getElementById('ui-tagline').innerText = AppData.tagline;
-    document.getElementById('ui-name1').innerText = AppData.couple.name1;
-    document.getElementById('ui-name2').innerText = AppData.couple.name2;
+    const EVENT_KEYS = ['haldi', 'wedding', 'reception'];
 
-    const urlParams = new URLSearchParams(window.location.search);
-    if (urlParams.get('name')) {
-        document.getElementById('inviteName').value = urlParams.get('name');
+    function esc(s) {
+        return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     }
+    const $ = id => document.getElementById(id);
+
+    /* ---------- landing: optional hero artwork + cover image ---------- */
+    (function loadOptionalImages() {
+        const hero = new Image();
+        hero.onload = () => {
+            $('welcome').classList.add('has-image');
+            $('hero-bg').style.backgroundImage = `url('${AppData.heroImage}')`;
+            $('hero-bg').style.backgroundSize = 'cover';
+        };
+        hero.src = AppData.heroImage;
+
+        const cover = $('cover-image');
+        cover.onload = () => { cover.hidden = false; };
+        cover.src = AppData.coverImage;
+    })();
+
+    /* ---------- FAQ ---------- */
+    $('faq').innerHTML = AppData.faqs.map(f => `
+        <div class="reveal"><h3>${esc(f.q)}</h3><p>${esc(f.a())}</p></div>
+    `).join('');
+
+    /* ---------- scroll reveal + nav highlight ---------- */
+    const revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revealObserver.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    function observeReveals() { document.querySelectorAll('.reveal:not(.in)').forEach(el => revealObserver.observe(el)); }
+    observeReveals();
+
+    const navLinks = document.querySelectorAll('.nav a');
+    const spy = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+            if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+        });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    ['welcome', 'rsvp', 'questions'].forEach(id => spy.observe($(id)));
+
+    /* ---------- music: starts on the visitor's first tap (browsers require a gesture) ---------- */
+    const audio = $('bg-music');
+    const musicBtn = $('music-btn');
+    let musicStarted = false;
+
+    function startMusicOnFirstTap() {
+        if (musicStarted) return;
+        audio.volume = 0.45;
+        audio.play().then(() => {
+            musicStarted = true;
+            musicBtn.classList.add('on');
+            ['click', 'touchend'].forEach(ev => document.removeEventListener(ev, startMusicOnFirstTap));
+        }).catch(() => { /* song file missing or blocked — stay silent */ });
+    }
+    ['click', 'touchend'].forEach(ev => document.addEventListener(ev, startMusicOnFirstTap, { passive: true }));
 
     function toggleMusic() {
-        const audio = document.getElementById('bg-music');
-        const btn = document.getElementById('music-toggle');
         if (audio.paused) {
-            audio.play().catch(() => {});
-            btn.innerText = '🔊';
+            audio.play().then(() => { musicStarted = true; musicBtn.classList.add('on'); }).catch(() => {});
         } else {
             audio.pause();
-            btn.innerText = '🔇';
+            musicStarted = true; // user chose to mute, so don't auto-restart
+            musicBtn.classList.remove('on');
         }
     }
 
-    function openEnvelope() {
-        const card = document.getElementById('envelope-card');
-        const hero = document.getElementById('hero-scene');
-        const app = document.getElementById('app-container');
-        const audio = document.getElementById('bg-music');
-        const musicBtn = document.getElementById('music-toggle');
+    /* ---------- lookup ---------- */
+    $('inviteName').addEventListener('keydown', e => { if (e.key === 'Enter') verifyGuest(); });
 
-        audio.volume = 0.45;
-        audio.play().then(() => { musicBtn.classList.add('visible'); }).catch(() => {});
+    const nameFromUrl = new URLSearchParams(window.location.search).get('name');
+    if (nameFromUrl) { $('inviteName').value = nameFromUrl; verifyGuest(); }
 
-        card.classList.add('breaking');
-
-        setTimeout(() => {
-            hero.classList.add('dismissed');
-            app.style.display = 'block';
-            void app.offsetWidth;
-            app.classList.add('visible');
-
-            if (document.getElementById('inviteName').value) {
-                setTimeout(verifyGuest, 300);
-            }
-        }, 800);
-    }
+    function setMsg(el, text, kind) { el.textContent = text; el.className = 'msg' + (kind ? ' ' + kind : ''); }
 
     function verifyGuest() {
-        const name = document.getElementById('inviteName').value.trim();
-        const err = document.getElementById('auth-error');
-        err.innerText = "";
+        const typed = $('inviteName').value.trim();
+        const err = $('auth-error');
+        if (!typed) { setMsg(err, 'Please enter your full name.', 'error'); return; }
 
-        if (!name) {
-            err.innerText = "Please enter your full name.";
-            return;
-        }
+        const btn = $('lookup-btn');
+        btn.disabled = true;
+        setMsg(err, 'Locating your invitation…', 'muted');
 
-        err.style.color = "#666";
-        err.innerText = "Locating your invitation...";
-
-        const finalUrl = AppData.scriptUrl + "?name=" + encodeURIComponent(name);
-
-        fetch(finalUrl, { redirect: "follow" })
-            .then(response => response.text())
+        fetch(AppData.scriptUrl + '?name=' + encodeURIComponent(typed), { redirect: 'follow' })
+            .then(r => r.text())
             .then(text => {
-                try {
-                    const data = JSON.parse(text);
-                    if (data.found) {
-                        AppData.group = data.group;
-                        AppData.members = data.members;
-                        document.getElementById('auth-section').style.display = 'none';
-                        document.getElementById('events-container').style.display = 'block';
-                        const names = data.members.map(m => m.name).join(', ');
-                        document.getElementById('welcome-message').innerText = `To: ${names}`;
-                        renderGroup();
-                        window.scrollTo({ top: 0, behavior: 'smooth' });
-                    } else {
-                        err.style.color = "#990000";
-                        err.innerText = data.error ? data.error : "We couldn't find that name.";
-                    }
-                } catch (e) {
-                    err.style.color = "#990000";
-                    err.innerText = "Connection error — got a non-JSON response.";
-                }
+                let data;
+                try { data = JSON.parse(text); }
+                catch (e) { setMsg(err, 'Connection error — please try again in a moment.', 'error'); return; }
+
+                if (!data.found) { setMsg(err, data.error || 'We couldn’t find that name. Please check the spelling and try again.', 'error'); return; }
+
+                AppData.members = data.members || [];
+                const me = AppData.members.find(m => String(m.name).trim().toLowerCase() === typed.toLowerCase()) || AppData.members[0];
+                $('greet-name').textContent = me ? me.name : typed;
+
+                const others = AppData.members.filter(m => m !== me).map(m => m.name);
+                $('family-line').textContent = others.length ? 'Responding for you and ' + others.join(', ') + '.' : '';
+                $('family-line').hidden = !others.length;
+
+                setMsg(err, '', '');
+                $('lookup').hidden = true;
+                $('guest-view').hidden = false;
+                AppData.submitted = false;
+                renderGuest();
+                $('rsvp').scrollIntoView({ behavior: 'smooth', block: 'start' });
             })
-            .catch(() => {
-                err.style.color = "#990000";
-                err.innerText = "Network error. Please try again.";
-            });
+            .catch(() => setMsg(err, 'Network error. Please check your connection and try again.', 'error'))
+            .finally(() => { btn.disabled = false; });
     }
 
-    function downloadICS(eventKey) {
-        const ev = AppData.events[eventKey];
+    function notYou(e) {
+        e.preventDefault();
+        AppData.members = []; AppData.rsvpState = {};
+        $('guest-view').hidden = true;
+        $('lookup').hidden = false;
+        $('inviteName').value = '';
+        $('rsvp').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    /* ---------- calendar download ---------- */
+    function downloadICS(key) {
+        const ev = AppData.events[key];
         const ics = [
-            "BEGIN:VCALENDAR",
-            "VERSION:2.0",
-            "BEGIN:VEVENT",
+            'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Aditya and Neha//Wedding//EN',
+            'BEGIN:VEVENT',
+            `UID:${key}-2027@aditya-neha-wedding`,
+            'DTSTAMP:20261201T000000Z',
             `SUMMARY:${ev.title} - Aditya & Neha's Wedding`,
             `DTSTART:${ev.icsStart}`,
             `DTEND:${ev.icsEnd}`,
-            `LOCATION:${ev.venue}`,
+            `LOCATION:${(ev.address ? ev.venue + ', ' + ev.address : ev.venue).replace(/,/g, '\\,')}`,
             `DESCRIPTION:${ev.title} for Aditya & Neha's wedding celebrations`,
-            "END:VEVENT",
-            "END:VCALENDAR"
-        ].join("\r\n");
-
-        const blob = new Blob([ics], { type: "text/calendar" });
-        const url = URL.createObjectURL(blob);
+            'END:VEVENT', 'END:VCALENDAR'
+        ].join('\r\n');
+        const url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
         const a = document.createElement('a');
-        a.href = url;
-        a.download = ev.title.replace(/\s+/g, '-') + ".ics";
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
+        a.href = url; a.download = ev.title.replace(/\s+/g, '-') + '.ics';
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
         URL.revokeObjectURL(url);
     }
 
-    function switchTab(key) {
-        document.querySelectorAll('.event-tab').forEach(t => t.classList.remove('active'));
-        document.querySelectorAll('.event-panel').forEach(p => p.classList.remove('active'));
-        document.getElementById('tab-' + key).classList.add('active');
-        document.getElementById('panel-' + key).classList.add('active');
-    }
+    /* ---------- guest view ---------- */
+    function invitedTo(member, key) { return key === 'haldi' ? (member.haldi || member.mehndi) : member[key]; }
 
-    function renderGroup() {
-        const tabsContainer = document.getElementById('event-tabs');
-        const panelsContainer = document.getElementById('event-panels');
-        const footer = document.getElementById('rsvp-footer');
-        const editingNote = document.getElementById('editing-note');
-        tabsContainer.innerHTML = "";
-        panelsContainer.innerHTML = "";
+    function renderGuest() {
+        const tabs = $('event-tabs'), panels = $('event-panels');
+        tabs.innerHTML = ''; panels.innerHTML = '';
+        AppData.rsvpState = {};
+        let anyResponse = false, firstKey = null, count = 0;
 
-        let anyResponseExists = false;
-        let anyEventAnywhere = false;
-        let sharedDietary = "";
-        let firstKey = null;
-
-        const eventKeys = ['haldi', 'wedding', 'reception'];
-
-        eventKeys.forEach(key => {
-            const eventDef = AppData.events[key];
-            const invitedMembers = AppData.members.filter(m => key === 'haldi' ? (m.haldi || m.mehndi) : m[key]);
-            if (invitedMembers.length === 0) return;
-
-            anyEventAnywhere = true;
+        EVENT_KEYS.forEach(key => {
+            const ev = AppData.events[key];
+            const invited = AppData.members.filter(m => invitedTo(m, key));
+            if (!invited.length) return;
+            count++;
             if (!firstKey) firstKey = key;
 
-            tabsContainer.innerHTML += `<button class="event-tab" id="tab-${key}" onclick="switchTab('${key}')">${eventDef.title}</button>`;
+            tabs.insertAdjacentHTML('beforeend', `<button type="button" class="event-tab" id="tab-${key}" onclick="switchTab('${key}')">${esc(ev.tabLabel)}</button>`);
 
-            let panelHTML = `
-                <div class="event-panel" id="panel-${key}">
-                    ${eventDef.image ? `<img class="event-image" src="${eventDef.image}" alt="${eventDef.title}" onerror="this.style.display='none'">` : ''}
-                    <div class="event-title">${eventDef.title}</div>
-                    <div class="event-details">
-                        ${eventDef.date} &middot; ${eventDef.time}
-                        <span class="label">Venue</span>
-                        ${eventDef.venue}
-                    </div>
-                    <div class="event-actions">
-                        <a class="event-action-link" href="${eventDef.mapsUrl}" target="_blank" rel="noopener">📍 View Map</a>
-                        <span class="event-action-link" onclick="downloadICS('${key}')">📅 Add to Calendar</span>
-                    </div>
-                    <div class="member-rows">
-            `;
-
-            invitedMembers.forEach(member => {
-                const prev = member.previousResponse;
-                if (prev) anyResponseExists = true;
-                if (prev && prev.dietary && prev.dietary !== "None" && !sharedDietary) sharedDietary = prev.dietary;
-
-                const prevValue = prev ? prev[key] : null;
-                const stateKey = `${member.code}_${key}`;
-                AppData.rsvpState[stateKey] = prevValue && prevValue !== "N/A" ? prevValue : "N/A";
-
-                panelHTML += `
-                    <div class="member-row">
-                        <div class="member-row-name">${member.name}</div>
-                        <div class="mini-btn-group">
-                            <button class="mini-btn" id="btn-yes-${stateKey}" onclick="setRsvp('${stateKey}', 'Attending')">Attending</button>
-                            <button class="mini-btn" id="btn-no-${stateKey}" onclick="setRsvp('${stateKey}', 'Declined')">Declined</button>
+            const rows = invited.map(m => {
+                const prev = m.previousResponse;
+                const prevVal = prev ? prev[key] : null;
+                if (prev) anyResponse = true;
+                const sk = `${m.code}_${key}`;
+                AppData.rsvpState[sk] = (prevVal && prevVal !== 'N/A') ? prevVal : 'N/A';
+                return `
+                    <div class="person" id="row-${sk}">
+                        <div class="person-name">${esc(m.name)}</div>
+                        <div class="choices">
+                            <button type="button" class="choice" id="yes-${sk}" onclick="setRsvp('${sk}','Attending')">Happily Accept</button>
+                            <button type="button" class="choice" id="no-${sk}" onclick="setRsvp('${sk}','Declined')">Sadly Decline</button>
                         </div>
-                    </div>
-                `;
-            });
+                    </div>`;
+            }).join('');
 
-            panelHTML += `</div></div>`;
-            panelsContainer.innerHTML += panelHTML;
+            panels.insertAdjacentHTML('beforeend', `
+                <div class="event-panel" id="panel-${key}">
+                    ${ev.image ? `<img class="event-image" src="${esc(ev.image)}" alt="${esc(ev.title)} invitation" onerror="this.remove()">` : ''}
+                    <h3 class="event-title">${esc(ev.title)}</h3>
+                    <p class="event-date">${esc(ev.date)}</p>
+                    <p class="event-time">${esc(ev.time)}</p>
+                    <p class="event-venue">${esc(ev.venue)}</p>
+                    ${ev.address ? `<p class="event-address">${esc(ev.address)}</p>` : ''}
+                    <div class="event-actions">
+                        <a class="pill outline" href="${esc(ev.mapsUrl)}" target="_blank" rel="noopener">Get Directions</a>
+                        <button type="button" class="pill outline" onclick="downloadICS('${key}')">Add to Calendar</button>
+                    </div>
+                    ${ev.gettingThere ? `<div class="getting-there"><h4>Getting There</h4><p>${esc(ev.gettingThere)}</p></div>` : ''}
+                    <div class="people">
+                        <div class="people-title">Will you celebrate with us?</div>
+                        ${rows}
+                    </div>
+                </div>`);
         });
 
-        if (!anyEventAnywhere) {
-            panelsContainer.innerHTML = `<div class="no-events-note">We don't see any events marked on this invitation yet — let us know if this looks wrong.</div>`;
-            footer.style.display = 'none';
+        if (!count) {
+            panels.innerHTML = `<div class="no-events">We don’t see any events marked on this invitation yet — please let us know if this looks wrong.</div>`;
+            $('progress').hidden = true; $('dietary-section').hidden = true; $('submit-wrap').hidden = true;
             return;
         }
-        footer.style.display = 'block';
+
+        tabs.hidden = count < 2;
+        $('dietary-section').hidden = false;
+        $('submit-wrap').hidden = false;
+        $('dietary-fields').innerHTML = AppData.members.map((m, i) => {
+            const d = m.previousResponse && m.previousResponse.dietary && m.previousResponse.dietary !== 'None' ? m.previousResponse.dietary : '';
+            return `<label for="diet-${i}">${esc(m.name)}</label><input class="field" type="text" id="diet-${i}" value="${esc(d)}" placeholder="e.g. vegetarian, nut allergy">`;
+        }).join('');
+
+        Object.keys(AppData.rsvpState).forEach(sk => { if (AppData.rsvpState[sk] !== 'N/A') paintChoice(sk); });
+
+        AppData.isEditing = anyResponse;
+        $('editing-note').hidden = !anyResponse;
+        $('submitBtn').textContent = anyResponse ? 'Update RSVP' : 'Submit RSVP';
         switchTab(firstKey);
-
-        AppData.members.forEach(member => {
-            ['haldi', 'wedding', 'reception'].forEach(key => {
-                const stateKey = `${member.code}_${key}`;
-                if (AppData.rsvpState[stateKey] && AppData.rsvpState[stateKey] !== 'N/A') {
-                    setRsvp(stateKey, AppData.rsvpState[stateKey]);
-                }
-            });
-        });
-
-        if (sharedDietary) document.getElementById('dietary').value = sharedDietary;
-
-        AppData.isEditing = anyResponseExists;
-        editingNote.style.display = AppData.isEditing ? 'block' : 'none';
-        document.getElementById('submitBtn').innerText = AppData.isEditing ? "Update RSVP" : "Send RSVP";
+        updateProgress();
+        observeReveals();
     }
 
-    function setRsvp(stateKey, status) {
-        AppData.rsvpState[stateKey] = status;
-        const yesBtn = document.getElementById(`btn-yes-${stateKey}`);
-        const noBtn = document.getElementById(`btn-no-${stateKey}`);
-        if (!yesBtn || !noBtn) return;
-        yesBtn.classList.remove('selected');
-        noBtn.classList.remove('selected');
-        if (status === 'Attending') yesBtn.classList.add('selected');
-        if (status === 'Declined') noBtn.classList.add('selected');
+    function switchTab(key) {
+        document.querySelectorAll('.event-tab').forEach(t => t.classList.toggle('active', t.id === 'tab-' + key));
+        document.querySelectorAll('.event-panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + key));
+    }
+
+    function paintChoice(sk) {
+        const yes = $('yes-' + sk), no = $('no-' + sk);
+        if (!yes || !no) return;
+        yes.classList.toggle('selected', AppData.rsvpState[sk] === 'Attending');
+        no.classList.toggle('selected', AppData.rsvpState[sk] === 'Declined');
+    }
+
+    function setRsvp(sk, status) {
+        AppData.rsvpState[sk] = status;
+        paintChoice(sk);
+        AppData.submitted = false;
+        updateProgress();
+    }
+
+    function updateProgress() {
+        const keys = Object.keys(AppData.rsvpState);
+        const answered = keys.filter(k => AppData.rsvpState[k] !== 'N/A').length;
+        const box = $('progress');
+        if (!keys.length) { box.hidden = true; return; }
+        box.hidden = false;
+        if (AppData.submitted) box.textContent = 'Thank you — your RSVP has been recorded.';
+        else if (answered < keys.length) box.textContent = `${answered} of ${keys.length} responses selected`;
+        else box.textContent = 'Almost there! Submit your RSVP to finish.';
+
+        EVENT_KEYS.forEach(key => {
+            const tab = $('tab-' + key);
+            if (!tab) return;
+            const mine = keys.filter(k => k.endsWith('_' + key));
+            tab.classList.toggle('done', mine.length > 0 && mine.every(k => AppData.rsvpState[k] !== 'N/A'));
+        });
     }
 
     function submitRSVP() {
-        const btn = document.getElementById('submitBtn');
-        const msg = document.getElementById('status-msg');
+        const btn = $('submitBtn'), msg = $('status-msg');
 
-        const unanswered = Object.values(AppData.rsvpState).some(v => v === "N/A");
-        if (unanswered) {
-            msg.style.color = "#990000";
-            msg.innerText = "Please answer for every event before submitting.";
+        // find the first unanswered question, jump to it, and say exactly what's missing
+        const missing = Object.keys(AppData.rsvpState).find(k => AppData.rsvpState[k] === 'N/A');
+        if (missing) {
+            const [code, key] = [missing.slice(0, missing.lastIndexOf('_')), missing.slice(missing.lastIndexOf('_') + 1)];
+            const person = AppData.members.find(m => String(m.code) === code);
+            switchTab(key);
+            setMsg(msg, `Please respond for ${person ? person.name : 'everyone'} — ${AppData.events[key].title}.`, 'error');
+            const row = $('row-' + missing);
+            if (row) row.scrollIntoView({ behavior: 'smooth', block: 'center' });
             return;
         }
 
-        btn.innerText = "Sending...";
         btn.disabled = true;
-        msg.innerText = "";
+        btn.textContent = 'Sending…';
+        setMsg(msg, '', '');
 
-        const dietary = document.getElementById('dietary').value;
-
-        const responses = AppData.members.map(member => ({
-            code: member.code,
-            name: member.name,
-            haldi: AppData.rsvpState[`${member.code}_haldi`] || "N/A",
-            wedding: AppData.rsvpState[`${member.code}_wedding`] || "N/A",
-            reception: AppData.rsvpState[`${member.code}_reception`] || "N/A",
-            dietary: dietary
+        const responses = AppData.members.map((m, i) => ({
+            code: m.code,
+            name: m.name,
+            haldi: AppData.rsvpState[`${m.code}_haldi`] || 'N/A',
+            wedding: AppData.rsvpState[`${m.code}_wedding`] || 'N/A',
+            reception: AppData.rsvpState[`${m.code}_reception`] || 'N/A',
+            dietary: ($('diet-' + i) ? $('diet-' + i).value.trim() : '') || 'None'
         }));
 
         fetch(AppData.scriptUrl, {
             method: 'POST',
             mode: 'no-cors',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ responses: responses })
+            body: JSON.stringify({ responses })
         })
         .then(() => {
-            msg.style.color = "green";
-            msg.innerText = AppData.isEditing ? "Your family's RSVP has been updated. Thank you!" : "Thank you! Your family's RSVP has been recorded.";
-            btn.disabled = false;
-            btn.innerText = "Update RSVP";
+            AppData.submitted = true;
             AppData.isEditing = true;
+            setMsg(msg, 'Thank you! You can come back any time and update your answers.', 'ok');
+            btn.textContent = 'Update RSVP';
+            updateProgress();
         })
         .catch(() => {
-            msg.style.color = "#990000";
-            msg.innerText = "Error sending RSVP. Please try again.";
-            btn.innerText = AppData.isEditing ? "Update RSVP" : "Send RSVP";
-            btn.disabled = false;
-        });
+            setMsg(msg, 'Something went wrong sending your RSVP. Please try again.', 'error');
+            btn.textContent = AppData.isEditing ? 'Update RSVP' : 'Submit RSVP';
+        })
+        .finally(() => { btn.disabled = false; });
     }
 </script>
 </body>
